@@ -7,12 +7,12 @@ Left: the eagle alone (swiftian.com, the Swiftian app); no wordmark and no "/ <a
 body already names itself (founder 2026-11-20).
 Right: the apps, under the category labels people read at a glance (founder 2026-11-20: "languages,
 art, math 이런식 분류"):
-    [ Kawa Friends:  LANGUAGES  EA CP SM  ·  MATH  Mu ]   ART  iF Co Sp   GAMES  Py
-The Kawa Friends apps sit together in one family pill that starts with the Kawa Friends icon (a family
-of apps); iFlipbook, Spriteer, Pythoneer and Coordigo stand alone (one app, one site). Icons only
-(name = aria-label + tooltip), same tab, every app one click from every page. Labels hide on narrow
-screens, the family pill and dividers stay. Mu, EA (+ its language pages) and CP live on swiftian.com
-until the Kawa Friends move (RDM-web-reframe-after-swiftian-app).
+    LANGUAGES  EA   MATH  Mu   ART  iF Co Sp   GAMES  Py
+Every app stands alone. Icons only (name = aria-label + tooltip), same tab, every app one click from
+every page. Labels hide on narrow screens, the dividers stay. EA (+ its language pages) and Mu live on
+swiftian.com for good. CP, SM and KF were folded on 2026-12-12 (RDM-cp-sm-kf-fold): they left the bar
+and the Kawa Friends family pill went with KF (founder 2026-12-12); seoulmal.com and kawafriends.com keep
+only their /privacy/ and /support/ pages, without the bar.
 Footer: © line · the site's extra links · Support · Privacy · email icon, in the page's language
 (bar.js relabels it when a language toggle changes <html lang>).
 
@@ -42,10 +42,7 @@ SITE = "swiftian.com"
 # code: (name, url, icon base on swiftian.com, sizes drawn, pixel art)
 APPS = {
     "SW": ("Swiftian", "https://swiftian.com/", "/assets/bar/sw", (32, 64, 96), True),
-    "KF": ("Kawa Friends", "https://kawafriends.com/", "/assets/bar/kf", (32, 64), False),
     "EA": ("English Accents", "https://swiftian.com/ea/", "/assets/tabs/ea", (32, 64, 96), True),
-    "CP": ("Chinese Pronunciation", "https://swiftian.com/cp/", "/assets/tabs/cp", (32, 64, 96), True),
-    "SM": ("SeoulMal", "https://seoulmal.com/", "/assets/menu/sm", (32, 64, 96), True),
     # Mu = the red panda's face, close up, from the founder's crop (2026-11-20). A smooth drawing,
     # not pixel art: px False. Files keep the old cf- names.
     "Mu": ("Multiplication & Times Tables", "https://swiftian.com/mu/", "/assets/tabs/cf", (32, 64, 96), False),
@@ -54,13 +51,12 @@ APPS = {
     "Py": ("Pythoneer", "https://pythoneer.io/", "/assets/tabs/site-pythoneer", (32, 64, 96), True),
     "Co": ("CoordiGo", "https://coordigo.com/", "/assets/tabs/site-coordigo", (32, 64, 96), True),
 }
-# the Kawa Friends family: its head, then its categories
-FAMILY = ("KF", [("Languages", ["EA", "CP", "SM"]), ("Math", ["Mu"])])
-# the apps that stand alone, by category (Co back in Art next to iF, founder 2026-11-20)
-SINGLES = [("Art", ["iF", "Co", "Sp"]), ("Games", ["Py"])]
-SITE_APP = {"swiftian.com": "SW", "kawafriends.com": "KF", "seoulmal.com": "SM", "pythoneer.io": "Py",
-            "spriteer.com": "Sp", "iflipbook.com": "iF", "coordigo.com": "Co"}
-SW_DIRS = {"mu": "Mu", "race": "Mu", "defend": "Mu", "ea": "EA", "cp": "CP"}   # swiftian.com's app pages
+# the apps by category (Co back in Art next to iF, founder 2026-11-20; EA and Mu out of the Kawa Friends
+# family into their own categories when CP, SM and KF were folded, founder 2026-12-12)
+CATEGORIES = [("Languages", ["EA"]), ("Math", ["Mu"]), ("Art", ["iF", "Co", "Sp"]), ("Games", ["Py"])]
+SITE_APP = {"swiftian.com": "SW", "pythoneer.io": "Py", "spriteer.com": "Sp", "iflipbook.com": "iF",
+            "coordigo.com": "Co"}
+SW_DIRS = {"mu": "Mu", "race": "Mu", "defend": "Mu", "ea": "EA"}   # swiftian.com's app pages
 
 BEGIN, END = "<!-- app-menu -->", "<!-- /app-menu -->"
 CSS_V, JS_V = 3, 2   # bump when bar.css / bar.js change; every page on every site follows
@@ -115,16 +111,13 @@ def bar(rel="index.html"):
         return (f'<div class="sb-c"><span class="sb-l" aria-hidden="true">{label}</span>'
                 + "".join(a(c) for c in codes) + "</div>")
 
-    head, cats = FAMILY
-    family = (f'<div class="sb-f" role="group" aria-label="Kawa Friends">{a(head, " sb-fh")}'
-              '<i class="sb-fd" aria-hidden="true"></i>' + "".join(cat(l, c) for l, c in cats) + "</div>")
-    singles = "".join('<i class="sb-d" aria-hidden="true"></i>' + cat(l, c) for l, c in SINGLES)
+    apps = '<i class="sb-d" aria-hidden="true"></i>'.join(cat(l, c) for l, c in CATEGORIES)
     home_h = here if cur == "SW" else href("SW")
     home_cur = ' aria-current="page"' if cur == "SW" else ""
     return (f'{BEGIN}<div class="sb" role="navigation" aria-label="Swiftian"><div class="sb-in">'
             f'<a class="sb-home" href="{home_h}"{home_cur} data-app="SW" aria-label="Swiftian" title="Swiftian">'
             f'{icon("SW")}</a>'
-            f'<span class="sb-sp"></span><div class="sb-apps">{family}{singles}</div></div></div>{END}')
+            f'<span class="sb-sp"></span><div class="sb-apps">{apps}</div></div></div>{END}')
 
 
 # ── one footer ──
@@ -155,8 +148,6 @@ LABELS = {
 # site: (name on the © line, extra links, has /terms/, has /support/)
 FOOT_SITE = {
     "swiftian.com": ("Swiftian Inc.", [], False, False),
-    "kawafriends.com": ("Kawa Friends", [], False, True),
-    "seoulmal.com": ("SeoulMal", [], False, True),
     "iflipbook.com": ("iFlipbook", [], False, True),
     "coordigo.com": ("CoordiGo", [], False, True),
     "pythoneer.io": ("Pythoneer", [("https://www.youtube.com/@PythoneerIO", "YouTube")], True, False),
