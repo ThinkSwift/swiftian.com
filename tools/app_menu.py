@@ -7,7 +7,8 @@ Left: the eagle alone (swiftian.com, the Swiftian app); no wordmark and no "/ <a
 body already names itself (founder 2026-11-20).
 Right: the apps, under the category labels people read at a glance (founder 2026-11-20: "languages,
 art, math 이런식 분류"):
-    LANGUAGES  EA   MATH  Mu   ART  iF Co Sp   GAMES  Py
+    EDUCATION  EA Mu   ART  iF Co   GAMES  Py Sp
+(three groups by what the app is for, founder 2026-12-12: "edu, art, game"; App Store words, Games plural)
 Every app stands alone. Icons only (name = aria-label + tooltip), same tab, every app one click from
 every page. Labels hide on narrow screens, the dividers stay. EA (+ its language pages) and Mu live on
 swiftian.com for good. CP, SM and KF were folded on 2026-12-12 (RDM-cp-sm-kf-fold): they left the bar
@@ -53,7 +54,7 @@ APPS = {
 }
 # the apps by category (Co back in Art next to iF, founder 2026-11-20; EA and Mu out of the Kawa Friends
 # family into their own categories when CP, SM and KF were folded, founder 2026-12-12)
-CATEGORIES = [("Languages", ["EA"]), ("Math", ["Mu"]), ("Art", ["iF", "Co", "Sp"]), ("Games", ["Py"])]
+CATEGORIES = [("Education", ["EA", "Mu"]), ("Art", ["iF", "Co"]), ("Games", ["Py", "Sp"])]
 SITE_APP = {"swiftian.com": "SW", "pythoneer.io": "Py", "spriteer.com": "Sp", "iflipbook.com": "iF",
             "coordigo.com": "Co"}
 SW_DIRS = {"mu": "Mu", "race": "Mu", "defend": "Mu", "ea": "EA"}   # swiftian.com's app pages
