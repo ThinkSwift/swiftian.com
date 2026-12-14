@@ -7,13 +7,13 @@ Left: the eagle alone (swiftian.com, the Swiftian app); no wordmark and no "/ <a
 body already names itself (founder 2026-11-20).
 Right: the apps, under the category labels people read at a glance (founder 2026-11-20: "languages,
 art, math 이런식 분류"):
-    EDUCATION  EA Mu   ART  iF Co   GAMES  Py Sp
-(three groups by what the app is for, founder 2026-12-12: "edu, art, game"; App Store words, Games plural)
+    EDUCATION  EA CP SM Mu   ART  iF Co   GAMES  Py Sp   PRODUCTIVITY  KF
+(groups by what the app is for, founder 2026-12-12: "edu, art, game"; App Store words, Games plural)
 Every app stands alone. Icons only (name = aria-label + tooltip), same tab, every app one click from
 every page. Labels hide on narrow screens, the dividers stay. EA (+ its language pages) and Mu live on
-swiftian.com for good. CP, SM and KF were folded on 2026-12-12 (RDM-cp-sm-kf-fold): they left the bar
-and the Kawa Friends family pill went with KF (founder 2026-12-12); seoulmal.com and kawafriends.com keep
-only their /privacy/ and /support/ pages, without the bar.
+swiftian.com for good, and so does CP (/cp/). CP, SM and KF were folded on 2026-12-12 and came back on
+2026-12-14 (RDM-cp-sm-kf-revive-then-update): CP and SM stand under Education; KF, a to-do app today,
+stands alone under its App Store category. The Kawa Friends family pill did not come back.
 Footer: © line · the site's extra links · Support · Privacy · email icon, in the page's language
 (bar.js relabels it when a language toggle changes <html lang>).
 
@@ -44,6 +44,9 @@ SITE = "swiftian.com"
 APPS = {
     "SW": ("Swiftian", "https://swiftian.com/", "/assets/bar/sw", (32, 64, 96), True),
     "EA": ("English Accents", "https://swiftian.com/ea/", "/assets/tabs/ea", (32, 64, 96), True),
+    "CP": ("Chinese Pronunciation", "https://swiftian.com/cp/", "/assets/tabs/cp", (32, 64, 96), True),
+    "SM": ("SeoulMal", "https://seoulmal.com/", "/assets/menu/sm", (32, 64, 96), True),
+    "KF": ("Kawa Friends", "https://kawafriends.com/", "/assets/bar/kf", (32, 64), False),
     # Mu = the red panda's face, close up, from the founder's crop (2026-11-20). A smooth drawing,
     # not pixel art: px False. Files keep the old cf- names.
     "Mu": ("Multiplication & Times Tables", "https://swiftian.com/mu/", "/assets/tabs/cf", (32, 64, 96), False),
@@ -52,12 +55,13 @@ APPS = {
     "Py": ("Pythoneer", "https://pythoneer.io/", "/assets/tabs/site-pythoneer", (32, 64, 96), True),
     "Co": ("CoordiGo", "https://coordigo.com/", "/assets/tabs/site-coordigo", (32, 64, 96), True),
 }
-# the apps by category (Co back in Art next to iF, founder 2026-11-20; EA and Mu out of the Kawa Friends
-# family into their own categories when CP, SM and KF were folded, founder 2026-12-12)
-CATEGORIES = [("Education", ["EA", "Mu"]), ("Art", ["iF", "Co"]), ("Games", ["Py", "Sp"])]
-SITE_APP = {"swiftian.com": "SW", "pythoneer.io": "Py", "spriteer.com": "Sp", "iflipbook.com": "iF",
-            "coordigo.com": "Co"}
-SW_DIRS = {"mu": "Mu", "race": "Mu", "defend": "Mu", "ea": "EA"}   # swiftian.com's app pages
+# the apps by category (Co back in Art next to iF, founder 2026-11-20; three groups by what the app is for,
+# founder 2026-12-12; CP, SM and KF back on 2026-12-14, RDM-cp-sm-kf-revive-then-update)
+CATEGORIES = [("Education", ["EA", "CP", "SM", "Mu"]), ("Art", ["iF", "Co"]), ("Games", ["Py", "Sp"]),
+              ("Productivity", ["KF"])]
+SITE_APP = {"swiftian.com": "SW", "kawafriends.com": "KF", "seoulmal.com": "SM", "pythoneer.io": "Py",
+            "spriteer.com": "Sp", "iflipbook.com": "iF", "coordigo.com": "Co"}
+SW_DIRS = {"mu": "Mu", "race": "Mu", "defend": "Mu", "ea": "EA", "cp": "CP"}   # swiftian.com's app pages
 
 BEGIN, END = "<!-- app-menu -->", "<!-- /app-menu -->"
 CSS_V, JS_V = 3, 2   # bump when bar.css / bar.js change; every page on every site follows
@@ -149,6 +153,8 @@ LABELS = {
 # site: (name on the © line, extra links, has /terms/, has /support/)
 FOOT_SITE = {
     "swiftian.com": ("Swiftian Inc.", [], False, False),
+    "kawafriends.com": ("Kawa Friends", [], False, True),
+    "seoulmal.com": ("SeoulMal", [], False, True),
     "iflipbook.com": ("iFlipbook", [], False, True),
     "coordigo.com": ("CoordiGo", [], False, True),
     "pythoneer.io": ("Pythoneer", [("https://www.youtube.com/@PythoneerIO", "YouTube")], True, False),
