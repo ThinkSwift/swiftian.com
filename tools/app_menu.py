@@ -16,7 +16,8 @@ for good on 2026-12-24 (RDM-cp-sm-kf-fold-for-good): they left the bar, and the 
 went with KF (founder 2026-12-12); seoulmal.com and kawafriends.com keep
 only their /privacy/ and /support/ pages, without the bar.
 Footer: © line · the site's extra links · Support · Privacy · email icon, in the page's language
-(bar.js relabels it when a language toggle changes <html lang>).
+(bar.js relabels it when a language toggle changes <html lang>). swiftian.com's home page leaves Privacy out
+(NO_PRIVACY_LINK, founder 2026-12-26).
 
     tools/app_menu.py                      # swiftian.com
     tools/app_menu.py --check              # exit 1 if anything is out of date
@@ -155,6 +156,9 @@ FOOT_SITE = {
     "pythoneer.io": ("Pythoneer", [("https://www.youtube.com/@PythoneerIO", "YouTube")], True, False),
     "spriteer.com": ("Spriteer", [], False, True),
 }
+# The home page has no way into the privacy policy: nothing there draws the eye from the apps (founder 2026-12-26,
+# RDM-web-home-no-privacy-link). The apps, their App Store pages and the app pages of this site lead to it.
+NO_PRIVACY_LINK = {"index.html"}
 MAIL = ('<a class="mail email" data-u="hello" data-d="swiftian.com" href="#" aria-label="Email us" title="Email us">'
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/>'
@@ -176,7 +180,9 @@ def footer(site, loc="en", rel=""):
         items.append(f'<a href="/terms/" data-sf="terms">{terms}</a>')
     if has_support:
         items.append(f'<a href="/support/" data-sf="support">{support}</a>')
-    items += [f'<a href="{privacy_url}" data-sf="privacy">{privacy}</a>', MAIL]
+    if not (site == "swiftian.com" and rel in NO_PRIVACY_LINK):
+        items.append(f'<a href="{privacy_url}" data-sf="privacy">{privacy}</a>')
+    items.append(MAIL)
     dot = '<span class="sf-dot" aria-hidden="true">&middot;</span>'
     rest = "".join(f'<span class="sf-x">{dot}{i}</span>' for i in items[1:])
     return f'{FOOT_BEGIN}<footer class="sf">{items[0]}{rest}</footer>{FOOT_END}'
