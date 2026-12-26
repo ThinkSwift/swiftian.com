@@ -19,6 +19,10 @@ Footer: © line · the site's extra links · Support · Privacy · email icon, i
 (bar.js relabels it when a language toggle changes <html lang>). swiftian.com's home page leaves Privacy out
 (NO_PRIVACY_LINK, founder 2026-12-26).
 
+Since 2026-12-26 (founder, RDM-web-two-pairs-and-ga-home) the bar stands only on the pages of EA and Mu at swiftian.com. The home of
+swiftian.com (Gangster City Life, with the four sites at its foot) and all of the other four sites have no bar: iFlipbook and CoordiGo
+lead to each other by a banner, and so do Pythoneer and Spriteer.
+
     tools/app_menu.py                      # swiftian.com
     tools/app_menu.py --check              # exit 1 if anything is out of date
     tools/app_menu.py --site coordigo.com  # another site's repo (~/Projects/<site>): bar, footer and
