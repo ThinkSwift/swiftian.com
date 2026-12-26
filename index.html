@@ -71,8 +71,8 @@ h1,h2{margin:0;font:400 clamp(40px,6.3vw,104px)/1.02 "Dela Gothic One",Outfit,sa
 .sites{position:relative;background:#f0b683;color:#33203f;padding:clamp(56px,7vw,110px) max(5vw,20px) 32px}
 .sites ul{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .sites a{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 8px;color:inherit;text-decoration:none;font-weight:600;font-size:clamp(17px,1.6vw,22px)}
-.sites img{width:clamp(84px,9.5vw,132px);height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 10px 24px rgba(110,50,40,.28);transition:transform .2s}
-.sites img.px{image-rendering:pixelated}
+.sites img{width:96px;height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 10px 24px rgba(110,50,40,.28);transition:transform .2s}
+@media(min-width:1000px){.sites img{width:128px}}
 @media(hover:hover){.sites a:hover img{transform:translateY(-6px)}}
 .sites a:focus-visible{outline:3px solid #33203f;outline-offset:2px;border-radius:20px}
 .sites small{display:block;text-align:center;margin-top:clamp(40px,5vw,72px);font-size:14px;color:#6a4350}
@@ -120,10 +120,10 @@ h1,h2{margin:0;font:400 clamp(40px,6.3vw,104px)/1.02 "Dela Gothic One",Outfit,sa
 </main>
 <footer class="sites">
   <ul>
-    <li><a href="https://iflipbook.com/"><img src="/assets/sites/if.png" width="180" height="180" alt="" loading="lazy">iFlipbook</a></li>
-    <li><a href="https://coordigo.com/"><img src="/assets/sites/co.png" width="180" height="180" alt="" loading="lazy">CoordiGo</a></li>
-    <li><a href="https://pythoneer.io/"><img src="/assets/sites/py.png" width="180" height="180" alt="" loading="lazy">Pythoneer</a></li>
-    <li><a href="https://spriteer.com/"><img src="/assets/sites/sp.png" width="180" height="180" alt="" loading="lazy">Spriteer</a></li>
+    <li><a href="https://iflipbook.com/"><img src="/assets/sites/iflipbook-512.png" width="512" height="512" alt="">iFlipbook</a></li>
+    <li><a href="https://coordigo.com/"><img src="/assets/sites/coordigo-512.png" width="512" height="512" alt="">CoordiGo</a></li>
+    <li><a href="https://pythoneer.io/"><img src="/assets/sites/pythoneer-512.png" width="512" height="512" alt="">Pythoneer</a></li>
+    <li><a href="https://spriteer.com/"><img src="/assets/sites/spriteer-512.png" width="512" height="512" alt="">Spriteer</a></li>
   </ul>
   <small>© 2026 Swiftian Inc.</small>
 </footer>
